@@ -6,6 +6,7 @@ Comandos SQL dos laboratórios do canal **Banco de Dados Turbinado** no YouTube,
 |---|---|
 | Laboratório: OFFSET lento x paginação pela chave | [paginacao-offset/comandos.sql](paginacao-offset/comandos.sql) |
 | Laboratório: DELETE não libera disco, particionamento resolve | [particionamento/comandos.sql](particionamento/comandos.sql) |
+| Laboratório: REPACK, novo no Postgres 19, encolhe sem travar o app | [repack/comandos.sql](repack/comandos.sql) (o app de teste: [repack/carga.pgbench](repack/carga.pgbench)) |
 
 ## Como rodar
 
@@ -30,6 +31,8 @@ Para rodar um arquivo inteiro de uma vez, execute na pasta do repositório:
 ```bash
 docker exec -i pg-lab psql -U postgres < particionamento/comandos.sql
 ```
+
+O laboratório do REPACK usa um "app" de teste rodando ao mesmo tempo: o `pgbench`, que já vem na imagem do Postgres. O comando para iniciá-lo está no começo de `repack/comandos.sql`.
 
 Os arquivos usam comandos do psql, como `\timing` e `\gexec`. Por isso, rode-os no psql: em outros clientes SQL esses comandos não funcionam.
 

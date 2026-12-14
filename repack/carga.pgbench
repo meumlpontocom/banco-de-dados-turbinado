@@ -1,0 +1,5 @@
+\set id random(1, 20000000)
+BEGIN;
+SELECT valor, status FROM pedidos WHERE id = :id;
+UPDATE pedidos SET status = 'enviado' WHERE id = :id;
+END;
